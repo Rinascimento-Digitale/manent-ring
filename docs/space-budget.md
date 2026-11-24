@@ -33,13 +33,13 @@ Cavity height available to a centred part, by part width: 4.0 wide: 2.05, 5.0 wi
 | contacts | 3.4 | 1.00 | 0.67 | 3 deg | fits |
 | button | 2.4 | 1.03 | 0.77 | 25 deg | fits |
 | power | 5.12 | 1.65 | 0.17 | 49 deg | fits |
-| soc | 4.3 | 1.67 | 0.16 | 78 deg | fits |
+| soc | 4.3 | 1.67 | 0.15 | 78 deg | fits |
 | audio | 4.5 | 1.73 | 0.18 | 104 deg | fits |
 | storage | 4.75 | 0.96 | 0.68 | 133 deg | fits |
 | antenna | 5.0 | 0.90 | 0.73 | 163 deg | fits |
 
 - **Cell**: GRP160626, 26.0 x 6.0 x 1.6, 15.5 mAh. Room left on each side after swelling: -0.01 (less than the 0.05 required). It spans 140.5 degrees.
-- **Arc**: electronics take 38.74 of arc; +0.9 is left over.
+- **Arc**: electronics take 38.75 of arc; +0.9 is left over.
 - **Contacts**: slugs 0.49 to 0.57 tall from pad to inner surface, 0.20 from the titanium, 0.50 from each other. The steel keeper (4.2 x 4.6 x 0.3) keeps 0.18 of resin to the shell (**fails**).
 - **Mass** (estimate): titanium 1.41 g, total about 3.02 g.
 - Drawings: [plan](../mechanical/out/plan-A.svg), [audio island section](../mechanical/out/section-A-audio.svg), [SoC island section](../mechanical/out/section-A-soc.svg).
@@ -56,13 +56,13 @@ Cavity height available to a centred part, by part width: 4.0 wide: 2.15, 5.0 wi
 | contacts | 3.4 | 1.00 | 0.74 | 4 deg | fits |
 | button | 2.4 | 1.03 | 0.80 | 25 deg | fits |
 | power | 5.12 | 1.65 | 0.23 | 49 deg | fits |
-| soc | 4.3 | 1.67 | 0.22 | 78 deg | fits |
+| soc | 4.3 | 1.67 | 0.20 | 78 deg | fits |
 | audio | 4.5 | 1.73 | 0.22 | 104 deg | fits |
 | storage | 4.75 | 0.96 | 0.73 | 132 deg | fits |
 | antenna | 5.0 | 0.90 | 0.83 | 162 deg | fits |
 
 - **Cell**: GRP160626, 26.0 x 6.0 x 1.6, 15.5 mAh. Room left on each side after swelling: 0.15 (enough). It spans 140.6 degrees.
-- **Arc**: electronics take 38.58 of arc; +1.1 is left over.
+- **Arc**: electronics take 38.59 of arc; +1.1 is left over.
 - **Contacts**: slugs 0.45 to 0.51 tall from pad to inner surface, 0.50 from the titanium, 0.50 from each other. The steel keeper (4.2 x 4.6 x 0.3) keeps 0.33 of resin to the shell.
 - **Mass** (estimate): titanium 1.54 g, total about 3.36 g.
 - Drawings: [plan](../mechanical/out/plan-B.svg), [audio island section](../mechanical/out/section-B-audio.svg), [SoC island section](../mechanical/out/section-B-soc.svg).
@@ -92,11 +92,11 @@ on the 8.0 band.
 
 | Assumption | Margin | Result |
 | --- | --- | --- |
-| island thickness 0.40 | +0.145 | fits |
-| island thickness 0.45 | +0.120 | fits |
-| island thickness 0.50 | +0.095 | fits |
-| island thickness 0.55 | +0.070 | fits |
-| island thickness 0.60 | +0.045 | fits |
+| island thickness 0.40 | +0.126 | fits |
+| island thickness 0.45 | +0.101 | fits |
+| island thickness 0.50 | +0.076 | fits |
+| island thickness 0.55 | +0.051 | fits |
+| island thickness 0.60 | +0.026 | fits |
 | GRP160626 (1.6 x 6.0) swollen 0% | +0.162 | fits |
 | GRP170722 (1.7 x 6.5) swollen 0% | +0.040 | fits |
 | GRP170729 (1.7 x 6.5) swollen 0% | +0.040 | fits |

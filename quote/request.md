@@ -18,8 +18,8 @@ us what you would change.
 | Flex | layers 3 and 4 continue through the seven bends (1.0 to 1.4 mm long) as a two-layer flex; layer 3 is a ground plane |
 | Island thickness | as thin as your six-layer stackup allows; our model assumes 0.45 mm |
 | Track and gap | 0.075 mm on all layers |
-| Vias | laser, 0.10 mm hole, 0.20 mm pad; 260 in all |
-| Via structure | 146 between adjacent layers, 113 stacked across three to five layers, 1 through all six (any-layer) |
+| Vias | laser, 0.10 mm hole, 0.20 mm pad; 228 in all |
+| Via structure | 112 between adjacent layers, 114 stacked across three to five layers, 2 through all six (any-layer) |
 | Via in pad | yes, on three WLCSP parts and on 0201 pads: copper filled and capped |
 | Vias in the flex | none, and none within 0.3 mm of a rigid-to-flex line |
 | Smallest pitch | 0.30 mm (nRF54L15, WLCSP-47); also 0.42 x 0.44 mm (WLCSP-35) and 0.50 mm (WLCSP-21) |

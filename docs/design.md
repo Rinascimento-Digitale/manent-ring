@@ -186,8 +186,8 @@ leaves the microcontroller island and is cut off after the factory test.
 ### What is done
 
 - Every part has a footprint and a place, the same place the fit model uses.
-- **Every connection is routed**: 244 tracks, 509 mm of copper in all, and 260 vias, of which
-  146 join two neighbouring layers, 113 are stacks across three to five and one goes through
+- **Every connection is routed**: 212 tracks, 453 mm of copper in all, and 228 vias, of which
+  112 join two neighbouring layers, 114 are stacks across three to five and two go through
   all six. `tools/board_facts.py` prints these numbers.
 - KiCad's check on the routed board finds no rule violation, no open connection and no
   difference from the schematic. `make board` repeats that check; `make route` routes again

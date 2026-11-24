@@ -125,8 +125,10 @@ def home_of(c) -> tuple[str, str]:
     if c.sheet == "mcu_rf":
         if "ANT_FEED" in nets or c.value == "tune":
             return "antenna", "in"
-        radio = nets & {"ANT", "RF_A", "RF_B", "RF_50"}      # the matching network, behind the chip
-        return "soc", "out" if radio or "kHz" in c.value else "in"
+        # The matching network goes beside the chip. Both crystals go on the other face, where
+        # the packer puts them under the chip's crystal balls (A1/A2 and C5/C6), one via away.
+        radio = nets & {"ANT", "RF_A", "RF_B", "RF_50"}
+        return "soc", "out" if radio else "in"
     if c.sheet == "storage":
         return "storage", "in"
     if c.sheet == "audio":

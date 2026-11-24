@@ -13,8 +13,8 @@ From the routed board (see "Board" in [design.md](design.md)):
   5.6 mm wide and about 35 mm long.
 - **Six copper layers on all six islands**, all rigid, about 0.45 mm (estimate). Layers 3 and 4
   continue through the bends as a two-layer flex; layer 3 is a ground plane end to end.
-- **Any-layer HDI**: 236 laser vias, 124 between neighbouring layers and 112 stacked across three
-  or more layers, a few across all six. Rigid HDI fabs call this ELIC; combined with rigid-flex
+- **Any-layer HDI**: 228 laser vias, 112 between neighbouring layers and 114 stacked across three
+  or more layers, two across all six. Rigid HDI fabs call this ELIC; combined with rigid-flex
   it is an engineering quote everywhere, never an instant price.
 - Via in pad on the three WLCSPs and on 0201 pads, so the vias are copper filled and capped.
 - 0.1 mm laser hole in a **0.2 mm pad**, as in Nordic's reference layout for the nRF54L15 CSP47

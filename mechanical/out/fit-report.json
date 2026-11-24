@@ -47,8 +47,8 @@
           "island": "soc",
           "length": 4.3,
           "stack_height": 1.67,
-          "clearance": 0.16,
-          "plane_radius": 10.64,
+          "clearance": 0.148,
+          "plane_radius": 10.663,
           "ok": true,
           "problems": []
         },
@@ -96,10 +96,10 @@
         "ok": false
       },
       "arc": {
-        "electronics_mm": 38.74,
+        "electronics_mm": 38.75,
         "cell_arc_deg": 140.5,
         "cell_centre_deg": -98.3,
-        "slack_mm": 0.87,
+        "slack_mm": 0.86,
         "placed": [
           {
             "island": "contacts",
@@ -127,7 +127,7 @@
           },
           {
             "island": "antenna",
-            "centre_deg": 162.7
+            "centre_deg": 162.8
           }
         ],
         "ok": true,
@@ -153,7 +153,7 @@
         {
           "between": "power - soc",
           "flex": 1.0,
-          "depth_step": 0.19,
+          "depth_step": 0.16,
           "fold_radius": 1.98,
           "radius_over_thickness": 18,
           "ok": true
@@ -161,7 +161,7 @@
         {
           "between": "soc - audio",
           "flex": 1.0,
-          "depth_step": 0.4,
+          "depth_step": 0.38,
           "fold_radius": 2.14,
           "radius_over_thickness": 19,
           "ok": true
@@ -312,8 +312,8 @@
           "island": "soc",
           "length": 4.3,
           "stack_height": 1.67,
-          "clearance": 0.22,
-          "plane_radius": 10.66,
+          "clearance": 0.201,
+          "plane_radius": 10.685,
           "ok": true,
           "problems": []
         },
@@ -361,10 +361,10 @@
         "ok": true
       },
       "arc": {
-        "electronics_mm": 38.58,
+        "electronics_mm": 38.59,
         "cell_arc_deg": 140.6,
         "cell_centre_deg": -97.9,
-        "slack_mm": 1.09,
+        "slack_mm": 1.08,
         "placed": [
           {
             "island": "contacts",
@@ -384,7 +384,7 @@
           },
           {
             "island": "audio",
-            "centre_deg": 104.1
+            "centre_deg": 104.2
           },
           {
             "island": "storage",
@@ -392,7 +392,7 @@
           },
           {
             "island": "antenna",
-            "centre_deg": 162.0
+            "centre_deg": 162.1
           }
         ],
         "ok": true,
@@ -418,7 +418,7 @@
         {
           "between": "power - soc",
           "flex": 1.0,
-          "depth_step": 0.19,
+          "depth_step": 0.16,
           "fold_radius": 1.98,
           "radius_over_thickness": 18,
           "ok": true
@@ -426,8 +426,8 @@
         {
           "between": "soc - audio",
           "flex": 1.0,
-          "depth_step": 0.47,
-          "fold_radius": 2.17,
+          "depth_step": 0.45,
+          "fold_radius": 2.16,
           "radius_over_thickness": 20,
           "ok": true
         },
@@ -537,7 +537,7 @@
         "us_size": 8,
         "inner_diameter": 18.13,
         "islands_fit": true,
-        "tightest_island": 0.16,
+        "tightest_island": 0.148,
         "max_cell_length": 26.5,
         "best_cell": null,
         "capacity_mah": null
@@ -546,8 +546,8 @@
         "us_size": 9,
         "inner_diameter": 18.95,
         "islands_fit": true,
-        "tightest_island": 0.159,
-        "max_cell_length": 29.1,
+        "tightest_island": 0.15,
+        "max_cell_length": 29.0,
         "best_cell": null,
         "capacity_mah": null
       },
@@ -555,7 +555,7 @@
         "us_size": 10,
         "inner_diameter": 19.76,
         "islands_fit": true,
-        "tightest_island": 0.163,
+        "tightest_island": 0.149,
         "max_cell_length": 31.6,
         "best_cell": null,
         "capacity_mah": null
@@ -564,7 +564,7 @@
         "us_size": 11,
         "inner_diameter": 20.57,
         "islands_fit": true,
-        "tightest_island": 0.163,
+        "tightest_island": 0.151,
         "max_cell_length": 34.1,
         "best_cell": null,
         "capacity_mah": null
@@ -573,7 +573,7 @@
         "us_size": 12,
         "inner_diameter": 21.38,
         "islands_fit": true,
-        "tightest_island": 0.163,
+        "tightest_island": 0.153,
         "max_cell_length": 36.6,
         "best_cell": null,
         "capacity_mah": null
@@ -582,7 +582,7 @@
         "us_size": 13,
         "inner_diameter": 22.2,
         "islands_fit": true,
-        "tightest_island": 0.165,
+        "tightest_island": 0.153,
         "max_cell_length": 39.2,
         "best_cell": null,
         "capacity_mah": null
@@ -593,7 +593,7 @@
         "us_size": 8,
         "inner_diameter": 18.13,
         "islands_fit": true,
-        "tightest_island": 0.219,
+        "tightest_island": 0.201,
         "max_cell_length": 26.8,
         "best_cell": "grp160626",
         "capacity_mah": 15.5
@@ -602,7 +602,7 @@
         "us_size": 9,
         "inner_diameter": 18.95,
         "islands_fit": true,
-        "tightest_island": 0.219,
+        "tightest_island": 0.2,
         "max_cell_length": 29.3,
         "best_cell": "grp160626",
         "capacity_mah": 15.5
@@ -611,7 +611,7 @@
         "us_size": 10,
         "inner_diameter": 19.76,
         "islands_fit": true,
-        "tightest_island": 0.22,
+        "tightest_island": 0.202,
         "max_cell_length": 31.8,
         "best_cell": "grp160626",
         "capacity_mah": 15.5
@@ -620,7 +620,7 @@
         "us_size": 11,
         "inner_diameter": 20.57,
         "islands_fit": true,
-        "tightest_island": 0.223,
+        "tightest_island": 0.204,
         "max_cell_length": 34.4,
         "best_cell": "grp160626",
         "capacity_mah": 15.5
@@ -629,7 +629,7 @@
         "us_size": 12,
         "inner_diameter": 21.38,
         "islands_fit": true,
-        "tightest_island": 0.222,
+        "tightest_island": 0.204,
         "max_cell_length": 36.9,
         "best_cell": "grp160626",
         "capacity_mah": 15.5
@@ -638,7 +638,7 @@
         "us_size": 13,
         "inner_diameter": 22.2,
         "islands_fit": true,
-        "tightest_island": 0.222,
+        "tightest_island": 0.204,
         "max_cell_length": 39.4,
         "best_cell": "grp160626",
         "capacity_mah": 15.5
@@ -648,27 +648,27 @@
   "sensitivity": [
     {
       "what": "island thickness 0.40",
-      "margin": 0.145,
+      "margin": 0.126,
       "ok": true
     },
     {
       "what": "island thickness 0.45",
-      "margin": 0.12,
+      "margin": 0.101,
       "ok": true
     },
     {
       "what": "island thickness 0.50",
-      "margin": 0.095,
+      "margin": 0.076,
       "ok": true
     },
     {
       "what": "island thickness 0.55",
-      "margin": 0.07,
+      "margin": 0.051,
       "ok": true
     },
     {
       "what": "island thickness 0.60",
-      "margin": 0.045,
+      "margin": 0.026,
       "ok": true
     },
     {
