@@ -143,7 +143,17 @@ The full list with part numbers is `electrical/out/bom.csv`.
 - The resin must be opaque around the chip-scale packages, which are sensitive to light,
   and clear only in front of the LED.
 - Openings in the titanium: one hole for the microphone (a 0.6 mm hole in the board under
-  the port), one small hole or thinned window for the light, one for the button.
+  the port), one small hole or thinned window for the light, one for the button, and **one
+  0.25 mm axial dielectric micro-slit** filled flush with ceramic-loaded resin across the
+  antenna sector. Breaking the closed 360° titanium loop serves two RF purposes at once:
+  1. **13.56 MHz contactless NFC payments & access:** eliminates the Lenz shorted-turn
+     eddy current that a continuous metal ring would otherwise induce, allowing a passive
+     battery-free EMVCo payment transponder inlay (e.g. `Infineon SECORA Pay` / `Fidesmo`
+     chip-on-coil on `0.12 mm` ferrite film, potted inside the shell opposite the cell so it
+     works even at 0% battery while keeping the main PCB and firmware 100% open-source) as
+     well as `nRF54L15`'s built-in `NFCT` tag peripheral for open smart-lock/badge keys.
+  2. **2.4 GHz Bluetooth LE slot coupling:** interrupts the closed metallic cavity around the
+     antenna island, mitigating the 15–25 dB finger/metal radiation penalty.
 - The charging and service pads are on the board, 0.45 to 0.51 mm below the inner surface.
   A slug soldered to each one is ground flush with the resin after potting; a steel plate
   above the same island gives the dock's magnet a hold. Sizes, material, the checks and

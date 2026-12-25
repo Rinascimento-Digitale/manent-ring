@@ -49,6 +49,17 @@ def contact_bodies(p, parts, cell_key, dimple=0.0, pocket=0.0):
     return slugs, keeper
 
 
+def _shell_with_micro_slit(p, parts, ck):
+    """Outer 0.40 mm titanium shell pierced by button/mic/light openings and a 0.25 mm axial
+    dielectric micro-slit at the antenna/NFC sector (breaks the 360-deg eddy-current shorted
+    turn for 13.56 MHz contactless NFC payment inlay while opening a slot aperture for 2.4 GHz BLE)."""
+    shell = _revolved(shell_outline(p), p.mean_radius)
+    r_out = p.mean_radius + p.half_wall + p.crown
+    ant_deg = next(w["centre_deg"] for w in arc_report(p, parts, ck)["placed"] if w["island"] == "antenna")
+    shell -= Rot(0, 0, ant_deg) * Pos(r_out - 0.35, 0, 0) * Box(2.4, 0.25, p.band_width + 1.0)
+    return shell
+
+
 def printable(key: str, us_size: float | None = None):
     """Two bodies to 3D print for a first look: the outer shell with its three openings, and
     the whole ring as one solid block to try on a finger. The block has a dimple on each
@@ -57,7 +68,7 @@ def printable(key: str, us_size: float | None = None):
     p = ENVELOPES[key] if us_size is None else ENVELOPES[key].for_size(us_size)
     parts = S.load_parts()
     ck = best_cell(p, parts) or S.DEFAULT_CELL[key]
-    shell = _revolved(shell_outline(p), p.mean_radius)
+    shell = _shell_with_micro_slit(p, parts, ck)
     r_out = p.mean_radius + p.half_wall + p.crown
     for angle, y, kind in openings(p, parts, ck):
         if kind == "button":                # a slot for the cap, long side across the band
@@ -75,11 +86,11 @@ def printable(key: str, us_size: float | None = None):
 def build(key: str) -> Compound:
     p = ENVELOPES[key]
     parts = S.load_parts()
-    shell = _revolved(shell_outline(p), p.mean_radius)
+    ck = best_cell(p, parts) or S.DEFAULT_CELL[key]
+    shell = _shell_with_micro_slit(p, parts, ck)
     shell.label = "titanium shell"
 
     solids = [shell]
-    ck = best_cell(p, parts) or S.DEFAULT_CELL[key]
     arc = arc_report(p, parts, ck)
     for isl, where in zip(S.ISLANDS, arc["placed"]):
         r_plane = island_report(p, parts, isl)["plane_radius"] or p.mean_radius
