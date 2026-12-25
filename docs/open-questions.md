@@ -8,6 +8,7 @@
 | More capacity than 15.5 mAh? | The 21.5 mAh cell misses the swelling allowance by 0.02 mm. It needs a wall 0.05 mm thicker, a cell made to order, or a supplier's figure for swelling below 8 % | 15.5 mAh, sizes US 8 to 13 (decided 2026-11-23) |
 | Is "about 0.1 mA, wearer only" bright enough outdoors? | It sets a fifth of the recording budget if raised to 0.3 mA | 0.1 mA |
 | Solid gold for the five contact slugs? | It is the only material found that solders, is safe on skin and survives grinding flush. It adds a few euros and a precious metal to the bill of materials | 18 kt yellow gold; 316L stainless as fallback |
+| Biometric health sensors (single SKU vs two variants)? | Digital proper arteries on the palmar finger yield 5–10× cleaner optical PPG/HRV than a wrist strap or chest pendant, and the ring is the only Vade wearable worn 24/7 during sleep | **Single hardware SKU (`Vade Ring`) with software-toggleable 24/7 biometrics** (decided 2026-12-25): palmar PPG/SpO₂ (`MAX86176` / `MAXM86161`), `±0.1 °C` skin temperature (`TMP117` / `AS6221`), and 3-axis ultra-low-power accelerometer (`BMA530`) behind hardware/I²C shutdown (`~3.5–4.5 days` with 24/7 health ON, `10–14 days` in Voice + NFC only mode; US 8 uses a `22 mm` ~13 mAh cell or 4 mm island compaction, US 9–13 keep `26 mm` 15.5 mAh) |
 | Licence for the scripts | Not covered by the hardware or document licences | undecided |
 
 ## To confirm from documents

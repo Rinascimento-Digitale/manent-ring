@@ -56,6 +56,34 @@ not a proof of what the firmware does with the sound.
 Without vibration the confirmation is visual only. With the hands busy and the eyes
 elsewhere, the wearer has the click of the switch and nothing more. This is a known limit.
 
+## Palmar 24/7 Biometrics (Software-Toggleable Single SKU)
+
+Because the palmar side of the finger carries the digital proper arteries right beneath thin,
+hairless skin — and because the ring is the only Vade wearable worn comfortably through sleep
+and included in the minimum **Vade Duo** kit — **Vade Ring** houses the ecosystem's biometric
+health suite in a **single hardware SKU whose optical rail can be toggled on or off in software**:
+
+| Sensor | Candidate public IC | Package (mm) | Role & duty cycle |
+| --- | --- | --- | --- |
+| Optical PPG & SpO₂ front-end | ADI `MAX86176` / `MAXM86161` (or `MAX86171` + green/red/IR optics) | `2.9 × 4.3 × 1.4` (or WLCSP + discrete optics) | Resting HR, beat-to-beat HRV, sleep stages, and overnight SpO₂ spot checks through the `0.35 mm` inner palmar resin skin |
+| Clinical skin temperature | TI `TMP117` / ams OSRAM `AS6221` | `1.5 × 1.0 × 0.6` WLCSP | `±0.1 °C` overnight basal skin temperature & recovery trend (`~3.5 µA` at 1 sample/min) |
+| 3-axis ultra-low-power motion | Bosch `BMA530` | `1.2 × 0.8 × 0.55` | `~3 µA` continuous sleep/wake actigraphy, step counting, and PPG motion-artifact cancellation |
+
+- **Anti-rotation palmar domes (*sensor bumps*):** Two smooth `0.30 mm` inner reliefs at `±35°`
+  on the palmar inner face press lightly over the digital arteries without indenting the finger,
+  improving optical SNR during movement while preventing the ring from spinning — so the side
+  button always stays aligned under the thumb.
+- **Two user-selectable runtime modes on one hardware SKU:**
+  1. **24/7 Health Mode ON** (`~2.0–2.4 mAh/day` for duty-cycled daytime HR/HRV + continuous
+     overnight sleep HR/HRV/temperature/actigraphy + scheduled SpO₂ windows): **`~3.5–4.5 days`
+     per charge** on the `15.5 mAh` cell (full top-up in ~35–45 minutes on Vade Hub's magnetic
+     post while showering).
+  2. **Voice + NFC Mode (biometrics OFF):** hardware shutdown cuts the optical AFE to `< 0.5 µA`,
+     restoring **`~10–14 days` per charge** for wearers who only want whispered voice and
+     battery-free NFC payments.
+- **100% local health data:** all raw and summary biometrics sync over BLE directly to **Vade Hub**
+  (or the open Vade mobile app) with zero cloud account and zero subscription.
+
 ## Blocks
 
 ```
@@ -141,7 +169,14 @@ The full list with part numbers is `electrical/out/bom.csv`.
   face between the corners is resin: a radio cannot work inside a closed metal tube.
   Titanium inside and out is not an option.
 - The resin must be opaque around the chip-scale packages, which are sensitive to light,
-  and clear only in front of the LED.
+  and optically clear only in front of the dorsal recording LED and across the **inner
+  palmar PPG optical window** (surrounded by an opaque dark resin light-barrier septum to
+  prevent emitter-to-photodiode optical shunting).
+- **Twin gentle palmar inner domes (*sensor bumps*, `0.30 mm` radial relief at `±35°` on the
+  palmar inner face):** press lightly against the palmar digital proper arteries for clean
+  motion-resistant optical coupling while physically keying the ring against rotation on the
+  finger, keeping the side button permanently aligned under the thumb and the microphone on
+  the back of the finger.
 - Openings in the titanium: one hole for the microphone (a 0.6 mm hole in the board under
   the port), one small hole or thinned window for the light, one for the button, and **one
   0.25 mm axial dielectric micro-slit** filled flush with ceramic-loaded resin across the
