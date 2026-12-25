@@ -26,6 +26,10 @@ OUT = ROOT / "electrical" / "out"
 
 G = 0.0375            # grid pitch, mm
 TRACK = 0.075
+TRACK_RF = 0.10       # ~50 ohm single-ended on 50 um polyimide over L3 GND (confirm with fab stackup)
+TRACK_POWER = 0.09    # +20% wider copper for battery/buck power nets while keeping 0.075 mm clearance on WLCSP pads
+POWER_NETS = {"VBAT", "VBUS", "SW1", "CELL_P", "CELL_N", "SENSE", "FET_MID"}
+RF_NETS = {"RF_50", "ANT_FEED"}
 CLEAR = 0.075
 VIA_PAD, VIA_DRILL = 0.20, 0.10
 HOLE_TO_HOLE = 0.20
@@ -37,7 +41,7 @@ VIA_COST = 30.0       # in grid steps, per layer crossed
 PLANE_NET = "GND"
 GRIDS = {"nRF54L15_CSP47": (7, 7), "nPM1304_CSP35": (5, 7)}
 # On these packages a via touching a pad sits on its centre, or not on the pad at all.
-CENTRE_ONLY = set(GRIDS) | {"W25Q128JW_WLCSP21"}
+CENTRE_ONLY = set(GRIDS)
 TRANSITION = 0.30     # no via this close to the line where an island ends and the flex begins
 HALO = float(os.environ.get("HALO", 0.3))     # room around another net's pad that a track should leave alone
 HALO_COST = int(os.environ.get("HALO_COST", 2))   # a step there counts as this many
@@ -68,6 +72,7 @@ class Board:
         data = json.loads((OUT / "pads.json").read_text())
         board = json.loads((OUT / "board.json").read_text())
         self.zones, cut_y = board["zones"], board["tail_cut"][2]
+        self.gnd_cut_x = board.get("gnd_cut_x", board["length"])
         pts = [(s[0], s[1]) for s in data["edge"]] + [(s[2], s[3]) for s in data["edge"]]
         self.x0, self.y0 = min(p[0] for p in pts) - 4 * G, min(p[1] for p in pts) - 4 * G
         self.w = int((max(p[0] for p in pts) - self.x0) / G) + 5
@@ -91,6 +96,11 @@ class Board:
         # The tail is cut off after the test: nothing but the stubs to its own pads may be there.
         # It is rigid like the island it leaves, so a stub may use any layer.
         self.tail = inside & (self.gy[:, None] > cut_y - G / 2)
+        # Ground-plane keepout under the chip antenna: no plane and no inner-layer copper past gnd_cut_x.
+        self.ant_keepout = self.gx[None, :] > self.gnd_cut_x - EDGE
+        for l in range(1, layers - 1):
+            self.allowed[l, :, self.gx > self.gnd_cut_x + 0.15] = False
+        self.novia[:, :, self.gx > self.gnd_cut_x + 0.15] = True
         self.claim = np.zeros((layers, self.h, self.w), np.int32)
         self.nohole = np.zeros((layers, self.h, self.w), bool)      # no new hole here
         self.nohole_grid = np.zeros((layers, self.h, self.w), bool) # same, for holes in grid-package pads
@@ -214,6 +224,7 @@ class Router:
     def __init__(self, board: Board):
         self.b = board
         self.track_claim = disc(TRACK + CLEAR + SLACK)
+        self.track_claims = {w: disc(w / 2 + TRACK / 2 + CLEAR + SLACK) for w in (TRACK, TRACK_RF, TRACK_POWER)}
         self.via_claim = disc(VIA_PAD / 2 + TRACK / 2 + CLEAR + SLACK)
         # A via needs clear cells two steps around it. On the pad centres of a grid package one
         # step is all there is, and all it needs: the via has exactly the room of the pad itself.
@@ -243,15 +254,26 @@ class Router:
             b.nohole[l, y, x] = b.nohole_grid[l, y, x] = False   # its own net may stack on the same hole
             self.claimed.setdefault(net, set()).update((cells + l * b.hw).tolist())
 
+    def net_width(self, net: int) -> float:
+        name = self.b.names.get(net, "")
+        if name in POWER_NETS:
+            return TRACK_POWER
+        if name in RF_NETS:
+            return TRACK_RF
+        return TRACK
+
     def stamp_track(self, net, layer, run):
         b = self.b
+        w = self.net_width(net)
+        t_claim = self.track_claims[w]
         ys, xs = [c[0] for c in run], [c[1] for c in run]
-        y_a, y_b = max(0, min(ys) - 6), min(b.h, max(ys) + 7)
-        x_a, x_b = max(0, min(xs) - 6), min(b.w, max(xs) + 7)
+        pad_cells = 7
+        y_a, y_b = max(0, min(ys) - pad_cells), min(b.h, max(ys) + pad_cells + 1)
+        x_a, x_b = max(0, min(xs) - pad_cells), min(b.w, max(xs) + pad_cells + 1)
         win = np.zeros((y_b - y_a, x_b - x_a), bool)
         win[np.array(ys) - y_a, np.array(xs) - x_a] = True
         grown = np.zeros((b.h, b.w), bool)
-        grown[y_a:y_b, x_a:x_b] = dilate(win, self.track_claim)
+        grown[y_a:y_b, x_a:x_b] = dilate(win, t_claim)
         b.add_claim(layer, grown, net)
         self.claimed.setdefault(net, set()).update((np.flatnonzero(grown) + layer * b.hw).tolist())
 
@@ -287,7 +309,7 @@ class Router:
         free = ~np.where(b.grid_cells[None], nohole[1], nohole[0]) & ~b.novia
         via = np.stack([np.where(b.grid_cells, ~dilate(~ok[l], self.via_fit_grid), ~dilate(~ok[l], self.via_fit))
                         for l in range(b.layers)]) & free
-        plane = (ok[b.plane] & ~b.tail).tobytes()
+        plane = (ok[b.plane] & ~b.tail & ~b.ant_keepout).tobytes()
         ok[b.plane] = False                 # the plane layer takes vias, not tracks
         self.cost = np.where((b.halo != 0) & (b.halo != net), HALO_COST, 1).astype(np.uint8).tobytes()
         return ok.tobytes(), bytearray(via.tobytes()), plane
@@ -543,7 +565,7 @@ class Router:
                     for k in (0, -1):       # ends on a grid-package pad go to its exact centre
                         if pts[k] in exact:
                             xy[k] = list(exact[pts[k]])
-                    tracks.append({"net": b.names[net], "layer": layer, "pts": xy})
+                    tracks.append({"net": b.names[net], "layer": layer, "width": self.net_width(net), "pts": xy})
         # Fan-out vias: keep only the part of each stack that something uses.
         pad_layer = {(p["net"], p["cy"], p["cx"]): p["layer"] for p in b.pads}
         for net, y, x, l1, l2 in self.fan_vias:

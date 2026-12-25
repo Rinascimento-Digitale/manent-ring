@@ -1,5 +1,5 @@
 (footprint "Antenna_1608" (version 20241229) (generator "manent_gen") (layer "F.Cu")
-	(descr "placeholder until the antenna is chosen")
+	(descr "Yageo ANT1608LL14R2400A: pin 1 feed, opposite pad isolated soldering anchor; keep ground clear underneath")
 	(property "Reference" "REF**" (at 0 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.3 0.3) (thickness 0.05))))
 	(property "Value" "Antenna_1608" (at 0 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.3 0.3) (thickness 0.05))))
 	(attr smd)

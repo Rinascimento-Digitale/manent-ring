@@ -32,14 +32,14 @@ Cavity height available to a centred part, by part width: 4.0 wide: 2.05, 5.0 wi
 | --- | --- | --- | --- | --- | --- |
 | contacts | 3.4 | 1.00 | 0.67 | 3 deg | fits |
 | button | 2.4 | 1.03 | 0.77 | 25 deg | fits |
-| power | 5.12 | 1.65 | 0.17 | 49 deg | fits |
-| soc | 4.3 | 1.67 | 0.15 | 78 deg | fits |
-| audio | 4.5 | 1.73 | 0.18 | 104 deg | fits |
-| storage | 4.75 | 0.96 | 0.68 | 133 deg | fits |
-| antenna | 5.0 | 0.90 | 0.73 | 163 deg | fits |
+| power | 5.22 | 1.50 | 0.28 | 49 deg | fits |
+| soc | 4.5 | 1.67 | 0.14 | 79 deg | fits |
+| audio | 4.5 | 1.73 | 0.18 | 107 deg | fits |
+| storage | 5.2 | 1.10 | 0.52 | 136 deg | fits |
+| antenna | 4.6 | 0.90 | 0.80 | 166 deg | fits |
 
 - **Cell**: GRP160626, 26.0 x 6.0 x 1.6, 15.5 mAh. Room left on each side after swelling: -0.01 (less than the 0.05 required). It spans 140.5 degrees.
-- **Arc**: electronics take 38.75 of arc; +0.9 is left over.
+- **Arc**: electronics take 39.19 of arc; +0.4 is left over.
 - **Contacts**: slugs 0.49 to 0.57 tall from pad to inner surface, 0.20 from the titanium, 0.50 from each other. The steel keeper (4.2 x 4.6 x 0.3) keeps 0.18 of resin to the shell (**fails**).
 - **Mass** (estimate): titanium 1.41 g, total about 3.02 g.
 - Drawings: [plan](../mechanical/out/plan-A.svg), [audio island section](../mechanical/out/section-A-audio.svg), [SoC island section](../mechanical/out/section-A-soc.svg).
@@ -55,14 +55,14 @@ Cavity height available to a centred part, by part width: 4.0 wide: 2.15, 5.0 wi
 | --- | --- | --- | --- | --- | --- |
 | contacts | 3.4 | 1.00 | 0.74 | 4 deg | fits |
 | button | 2.4 | 1.03 | 0.80 | 25 deg | fits |
-| power | 5.12 | 1.65 | 0.23 | 49 deg | fits |
-| soc | 4.3 | 1.67 | 0.20 | 78 deg | fits |
-| audio | 4.5 | 1.73 | 0.22 | 104 deg | fits |
-| storage | 4.75 | 0.96 | 0.73 | 132 deg | fits |
-| antenna | 5.0 | 0.90 | 0.83 | 162 deg | fits |
+| power | 5.22 | 1.50 | 0.34 | 49 deg | fits |
+| soc | 4.5 | 1.67 | 0.20 | 79 deg | fits |
+| audio | 4.5 | 1.73 | 0.22 | 106 deg | fits |
+| storage | 5.2 | 1.10 | 0.64 | 135 deg | fits |
+| antenna | 4.6 | 0.90 | 0.82 | 166 deg | fits |
 
 - **Cell**: GRP160626, 26.0 x 6.0 x 1.6, 15.5 mAh. Room left on each side after swelling: 0.15 (enough). It spans 140.6 degrees.
-- **Arc**: electronics take 38.59 of arc; +1.1 is left over.
+- **Arc**: electronics take 39.03 of arc; +0.6 is left over.
 - **Contacts**: slugs 0.45 to 0.51 tall from pad to inner surface, 0.50 from the titanium, 0.50 from each other. The steel keeper (4.2 x 4.6 x 0.3) keeps 0.33 of resin to the shell.
 - **Mass** (estimate): titanium 1.54 g, total about 3.36 g.
 - Drawings: [plan](../mechanical/out/plan-B.svg), [audio island section](../mechanical/out/section-B-audio.svg), [SoC island section](../mechanical/out/section-B-soc.svg).
@@ -73,12 +73,12 @@ The electronics need the same arc on every finger, so the cell gets what is left
 
 | US size | Inner diameter | Longest cell | Best catalogue cell, 7.4 band | Best catalogue cell, 8.0 band |
 | --- | --- | --- | --- | --- |
-| 8 | 18.13 | 26.8 | none | grp160626 (15.5 mAh) |
-| 9 | 18.95 | 29.3 | none | grp160626 (15.5 mAh) |
-| 10 | 19.76 | 31.8 | none | grp160626 (15.5 mAh) |
-| 11 | 20.57 | 34.4 | none | grp160626 (15.5 mAh) |
-| 12 | 21.38 | 36.9 | none | grp160626 (15.5 mAh) |
-| 13 | 22.2 | 39.4 | none | grp160626 (15.5 mAh) |
+| 8 | 18.13 | 26.4 | none | grp160626 (15.5 mAh) |
+| 9 | 18.95 | 28.9 | none | grp160626 (15.5 mAh) |
+| 10 | 19.76 | 31.4 | none | grp160626 (15.5 mAh) |
+| 11 | 20.57 | 33.9 | none | grp160626 (15.5 mAh) |
+| 12 | 21.38 | 36.4 | none | grp160626 (15.5 mAh) |
+| 13 | 22.2 | 39.0 | none | grp160626 (15.5 mAh) |
 
 Only the 1.6 x 6.0 cell passes the cross-section check, and it comes in one length (26). Where the table
 shows room for a longer one, more capacity needs a cell made to order: roughly 0.6 mAh per millimetre,
@@ -92,11 +92,11 @@ on the 8.0 band.
 
 | Assumption | Margin | Result |
 | --- | --- | --- |
-| island thickness 0.40 | +0.126 | fits |
-| island thickness 0.45 | +0.101 | fits |
-| island thickness 0.50 | +0.076 | fits |
-| island thickness 0.55 | +0.051 | fits |
-| island thickness 0.60 | +0.026 | fits |
+| island thickness 0.40 | +0.121 | fits |
+| island thickness 0.45 | +0.096 | fits |
+| island thickness 0.50 | +0.072 | fits |
+| island thickness 0.55 | +0.047 | fits |
+| island thickness 0.60 | +0.022 | fits |
 | GRP160626 (1.6 x 6.0) swollen 0% | +0.162 | fits |
 | GRP170722 (1.7 x 6.5) swollen 0% | +0.040 | fits |
 | GRP170729 (1.7 x 6.5) swollen 0% | +0.040 | fits |

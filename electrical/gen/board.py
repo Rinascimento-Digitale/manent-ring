@@ -109,8 +109,11 @@ def layout() -> dict:
                       "path": f"/{sheet[c.sheet]}/{uid(c.sheet, ref)}",
                       "fields": {k: v for k, v in c.fields.items() if k not in ("Footprint", "Datasheet")},
                       "nets": {pin: net or nc[(ref, pin)] for pin, net in c.nets.items()}})
+    ant_zone = next(z for z in zones if z["name"] == "antenna")
+    # Ground plane ends right after the tuning shunt pads, leaving ~3.0 mm clear under the chip antenna.
+    gnd_cut_x = round(ant_zone["x0"] + 1.65, 3)
     return {"lib": LIB_NAME, "layers": LAYERS, "thickness": S.RIGID_T, "length": length, "width": S.FLEX_WIDTH, "outline": outline, "zones": zones,
-            "tail_cut": [xs - TAIL_W / 2, xs + TAIL_W / 2, half], "rules": RULES, "parts": parts}
+            "tail_cut": [xs - TAIL_W / 2, xs + TAIL_W / 2, half], "gnd_cut_x": gnd_cut_x, "rules": RULES, "parts": parts}
 
 
 if __name__ == "__main__":

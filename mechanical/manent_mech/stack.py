@@ -65,7 +65,7 @@ PART_SPACING = 0.15    # between the land patterns of two parts on the same face
 EDGE_MARGIN = 0.15     # from a land pattern to the edge of the board
 END_MARGIN = 0.30      # from a land pattern to the line where an island ends and the flex begins
 # Extra room kept clear around the fine-pitch packages, for their tracks to fan out.
-COURTYARD = {"soc": 0.45, "pmic": 0.3, "flash": 0.3, "mic": 0.2}
+COURTYARD = {"soc": 0.55, "pmic": 0.35, "flash": 0.15, "mic": 0.2}
 
 # name, board thickness, seat, shortest allowed length, where its centre must fall.
 # Order along the arc, starting at the cell tabs: thumb side -> back of the finger -> far side.
@@ -81,7 +81,7 @@ ISLAND_SPECS = (
     # The flash has its own island: it keeps the microcontroller island short, which is where
     # the wall is tightest, and leaves room to route around both chips.
     ("storage", RIGID_T, "mid", 0.0, None),
-    ("antenna", RIGID_T, "mid", 5.0, None),       # kept long: the antenna needs clear board
+    ("antenna", RIGID_T, "mid", 4.6, None),       # kept long: the antenna needs clear board
 )
 # Charging: see docs/charging.md. A metal slug soldered to each pad on the inner face comes up
 # through the resin skin and is ground flush with it. Diameter of the slug, by pad footprint.
@@ -104,7 +104,7 @@ def body_of(c) -> str | None:
         return by_value[c.value]
     if c.sym.name in by_symbol:
         return by_symbol[c.sym.name]
-    if c.sym.name == "XTAL":
+    if c.sym.name in ("XTAL", "XTAL_4"):
         return "xtal32m" if "MHz" in c.value else "xtal32k"
     if c.value == "2.2uH":
         return "inductor"
@@ -216,6 +216,24 @@ def build_islands() -> tuple[Island, ...]:
             homes.setdefault(home_of(c), []).append(c.ref)
     islands = []
     for name, thickness, seat, shortest, target in ISLAND_SPECS:
+        if name == "antenna":
+            # Functional placement: tuning pi-network on the left (above the ground plane edge),
+            # chip antenna on the right end of the island over the ground-free keepout zone.
+            length = max(shortest, 4.6)
+            ant_refs = homes.pop(("antenna", "in"), []) + homes.pop(("antenna", "out"), [])
+            placed = []
+            tune_y = [-1.1, 1.1]
+            for ref in sorted(ant_refs):
+                if body[ref] == "antenna":
+                    placed.append(Placed("antenna", 1.1, 0.0, "in", False, ref, fp[ref], fitted[ref]))
+                else:
+                    # R9 (series) at x=-0.85, C20/C21 (shunt) at x=-1.55 (all on/before the GND edge)
+                    if ref.startswith("R"):
+                        placed.append(Placed(body[ref], -0.85, 0.0, "in", False, ref, fp[ref], fitted[ref]))
+                    else:
+                        placed.append(Placed(body[ref], -1.55, tune_y.pop(0), "in", False, ref, fp[ref], fitted[ref]))
+            islands.append(Island(name, length, thickness, tuple(placed), target, seat))
+            continue
         faces = {f: pack([(ref, *room(ref)) for ref in homes.pop((name, f), [])]) for f in ("in", "out")}
         length = max(shortest, max(l for _, l in faces.values()) + 2 * END_MARGIN)
         placed = [Placed(body[p.part], p.x - l / 2, p.y, f, p.turned, p.part, fp[p.part], fitted[p.part])

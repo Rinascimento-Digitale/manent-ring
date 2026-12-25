@@ -111,7 +111,7 @@ def test_vias_on_grid_packages_sit_on_pad_centres(routed):
     from gen.footprints import CUSTOM
     for part in board["parts"]:
         fp = CUSTOM.get(part["footprint"])
-        if part["footprint"] not in ("nRF54L15_CSP47", "nPM1304_CSP35", "W25Q128JW_WLCSP21"):
+        if part["footprint"] not in ("nRF54L15_CSP47", "nPM1304_CSP35"):
             continue
         layer = 0 if part["side"] == "F" else routes["layers"] - 1
         sx = -1 if part["side"] == "B" else 1            # bottom parts are mirrored left to right
@@ -123,6 +123,15 @@ def test_vias_on_grid_packages_sit_on_pad_centres(routed):
                 if v["l1"] <= layer <= v["l2"]:
                     dist = ((v["x"] - cx) ** 2 + (v["y"] - cy) ** 2) ** 0.5
                     assert dist < 0.005 or dist > d / 2 + 0.1 - 0.005, (part["ref"], v, dist)
+
+
+def test_antenna_keepout_has_no_ground_plane_or_vias(routed):
+    routes, board = routed
+    gnd_cut_x = board["gnd_cut_x"]
+    ae = next(p for p in board["parts"] if p["footprint"] == "Antenna_1608")
+    assert ae["x"] > gnd_cut_x + 1.0, (ae["x"], gnd_cut_x)
+    for v in routes["vias"]:
+        assert v["x"] <= gnd_cut_x + 0.16, ("via inside antenna keepout", v)
 
 
 ROOT = Path(__file__).resolve().parents[1]

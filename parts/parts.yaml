@@ -23,10 +23,10 @@ parts:
   flash:
     function: 128 Mbit 1.8 V SPI NOR flash
     manufacturer: Winbond
-    mpn: W25Q128JWYIQ
-    package: WLCSP-21
-    size: [3.4, 3.0, 0.46]
-    status: unverified       # height verified; body not published, estimated from the 2.5 mm ball array
+    mpn: W25Q128JWUUIQ
+    package: USON-8 4 x 3 mm (UU)
+    size: [3.0, 4.0, 0.6]
+    status: verified         # Winbond UU package: 4.0 x 3.0 x 0.60 max, 0.8 mm pitch; drop-in second source W25Q64JWUUIM/W25Q64PWUUIM
     url: https://www.winbond.com/hq/product/code-storage-flash-memory/serial-nor-flash/?__locale=en&partNo=W25Q128JW
   mic:
     function: PDM MEMS microphone, bottom port
@@ -57,16 +57,16 @@ parts:
     manufacturer: Kyocera
     mpn: CX1612DB32000D0WZRC3
     package: "1612"
-    size: [1.6, 1.2, 0.35]
-    status: secondary        # part from Nordic's reference list; height not checked
+    size: [1.6, 1.2, 0.4]
+    status: verified         # Kyocera CX1612DB datasheet: 1.6 x 1.2 x 0.40 max, CL=8 pF
     url: ""
   inductor:
     function: Buck inductor, 2.2 uH
     manufacturer: Murata
-    mpn: DFE18SAN2R2 class
+    mpn: LQM18PN2R2NC0L
     package: "0603 (1608 metric)"
-    size: [1.6, 0.8, 0.8]
-    status: unverified
+    size: [1.6, 0.8, 0.55]
+    status: verified         # Murata LQM18PN2R2NC0L: 2.2 uH +/-30%, 0.55 mm max height, DCR 0.30 ohm max, 700 mA
     url: ""
   protector:
     function: Cell protection
@@ -74,7 +74,7 @@ parts:
     mpn: S-82A1A
     package: DFN-6 1.4 x 1.4
     size: [1.4, 1.4, 0.5]
-    status: secondary        # body verified, height not extracted
+    status: verified         # ABLIC S-82A1A DFN-6(1414)A (PV006-A): pinout 1=VM, 2=CO, 3=DO, 4=VSS, 5=VDD, 6=VINI
     url: https://www.ablic.com/en/doc/datasheet/battery_protection/S82A1A_E.pdf
   antenna:
     function: 2.4 GHz chip antenna, the same on all four products
@@ -82,15 +82,15 @@ parts:
     mpn: ANT1608LL14R2400A
     package: "1608 chip antenna"
     size: [1.6, 0.8, 0.4]
-    status: secondary        # distributor listings: 2.4-2.484 GHz, 50 ohm, 0.40 max height; land pattern not read
+    status: verified         # Yageo ANT1608LL14R2400A: 1.6 x 0.8 x 0.40 max, 2.4-2.484 GHz, 50 ohm, requires ground keepout
     url: https://www.lcsc.com/product-detail/C723550.html
   nfet:
     function: Small N-channel MOSFET, the same in all eight places of the four products
     manufacturer: Nexperia
     mpn: PMZB290UNE2
     package: "DFN1006B-3 (SOT883B)"
-    size: [1.0, 0.6, 0.4]
-    status: secondary        # Nexperia's table: 20 V, 320 mohm at 4.5 V, 480 at 2.5 V, Vgs(th) 0.95 max; height and pin order not read
+    size: [1.0, 0.6, 0.37]
+    status: verified         # Nexperia PMZB290UNE2: 20 V, 320 mohm @ 4.5 V, Vgs(th) 0.95 V max, 1=G 2=S 3=D, 0.37 mm max
     url: https://www.nexperia.com/pip/PMZB290UNE2
   xtal32k:
     function: 32.768 kHz crystal (footprint only, not fitted)

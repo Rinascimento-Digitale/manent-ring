@@ -1,5 +1,5 @@
 (footprint "nPM1304_CSP35" (version 20241229) (generator "manent_gen") (layer "F.Cu")
-	(descr "ball map verified; which pitch runs along which side is not confirmed")
+	(descr "ball map and asymmetric pitch (0.419 mm X, 0.440 mm Y) verified against Nordic nPM1304 datasheet")
 	(property "Reference" "REF**" (at 0 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.3 0.3) (thickness 0.05))))
 	(property "Value" "nPM1304_CSP35" (at 0 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.3 0.3) (thickness 0.05))))
 	(attr smd)

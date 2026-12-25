@@ -25,6 +25,7 @@ def ic(name, prefix, spec, width=30.48):
 R, C, L, D, FB = (two_pin(n, p) for n, p in (("R", "R"), ("C", "C"), ("L", "L"), ("D", "D"), ("FB", "FB")))
 LED = two_pin("LED", "D")
 XTAL = two_pin("XTAL", "Y")
+XTAL4 = ic("XTAL_4", "Y", "1 X1 p L\n2 X2 p R\n3 GND pi L\n4 GND pi R", width=15.24)
 SW = two_pin("SW", "SW")
 CELL = two_pin("CELL", "BT")
 PAD = SymDef("PAD", "TP", (Pin("1", "~", "passive", "L"),), width=5.08)
@@ -120,12 +121,11 @@ A2 LED1 p R
 A3 LED2 p R
 """)
 
-PROT = ic("S-82A1A", "U", "1 VSS pi L\n2 VDD pi L\n3 VINI i L\n4 VM i R\n5 CO o R\n6 DO o R", width=20.32)
+PROT = ic("S-82A1A", "U", "1 VM i R\n2 CO o R\n3 DO o R\n4 VSS pi L\n5 VDD pi L\n6 VINI i L", width=20.32)
 MIC = ic("T5838", "MK", "7 VDD pi L\n3 GND pi L\n2 SELECT i L\n6 CLK i R\n1 DATA o R\n5 THSEL i R\n4 WAKE o R", width=20.32)
-FLASH = ic("W25Q128JW-WLCSP", "U", "\n".join(
-    ["B3 VCC pi L", "E4 GND pi L", "B4 /CS i R", "D3 CLK i R", "E3 DI(IO0) b R", "C4 DO(IO1) b R",
-     "D4 /WP(IO2) b R", "C3 /HOLD(IO3) b R"]
-    + [f"{b} NC nc L" for b in "A2 A5 A6 B1 B6 C1 C6 D1 D6 E1 E6 F2 F5".split()]), width=25.4)
+FLASH = ic("W25Q128JW-USON8", "U",
+           "8 VCC pi L\n4 GND pi L\n9 EP pi L\n1 /CS i R\n6 CLK i R\n5 DI(IO0) b R\n2 DO(IO1) b R\n3 /WP(IO2) b R\n7 /HOLD(IO3) b R",
+           width=25.4)
 TVS = two_pin("TVS", "D")
 
 # Which SoC pin does what. The checks in checks.py verify the clock-pin and port rules.
@@ -173,8 +173,8 @@ def build() -> list[Component]:
         note="BUCK2 unused as in Nordic's reference configuration 2: VSET2 grounded, SW2 open, VOUT2 to VSYS. "
              "LED0-2, GPIO2-3 left open")
     res("10k NTC", "NTC", "GND", "power", note="Thermistor, to sit against the cell: stops charging when hot or cold")
-    add(L, "2.2uH", "power", ("SW1", "V1V8"), mpn="to choose", package="0603",
-        note="DCR <= 0.4 ohm, Isat > 350 mA; part and height to choose")
+    add(L, "2.2uH", "power", ("SW1", "V1V8"), mpn="LQM18PN2R2NC0L", mfr="Murata", package="0603",
+        note="2.2 uH +/-30%, 0.55 mm max height, DCR 0.30 ohm max, 700 mA")
     res("47k", "VSET1", "GND", "power", note="Sets BUCK1 to 1.8 V at power-on")
     cap("1uF 25V", "VBUS", "power", pkg="0402", note=PM_REF)
     cap("1uF", "VBUSOUT", "power", note=PM_REF)
@@ -188,8 +188,8 @@ def build() -> list[Component]:
     cap("1uF", "VFLASH", "power", note="Load switch output. " + PM_REF)
     res("10k", "I2C_SCL", "V1V8", "power")
     res("10k", "I2C_SDA", "V1V8", "power")
-    add(TVS, "5.5V unidirectional", "power", ("VBUS", "GND"), mpn="to choose", package="0201",
-        note="Pin 1 is the cathode. Unidirectional, so that a negative strike is clamped near -0.7 V")
+    add(TVS, "5.5V unidirectional", "power", ("VBUS", "GND"), mpn="PESD5V5C1UBSF", mfr="Nexperia", package="0201",
+        note="DSN0603-2 (0201), Vrwm 5.5 V, unidirectional. Pin 1 is the cathode on VBUS")
     add(PAD, "charge +", "power", ("VBUS",), note="Centre pad on the inner surface")
     add(PAD, "charge -", "power", ("GND",), note="Outer pad; two of them make the dock reversible")
     add(PAD, "charge -", "power", ("GND",))
@@ -235,8 +235,8 @@ def build() -> list[Component]:
     add(FB, "120R@100MHz", "mcu_rf", ("DECA", "DECRF"), mpn="BLM03AG121SN1D", mfr="Murata", package="0201")
     cap("2.2uF", "DECRF", "mcu_rf", mpn="GRM033R61A225KE47", mfr="Murata")
     cap("3.9pF", "DECRF", "mcu_rf", dnp=True, note="Not fitted in Nordic's reference")
-    add(XTAL, "32MHz 8pF", "mcu_rf", ("XC1", "XC2"), mpn="CX1612DB32000D0WZRC3", mfr="Kyocera", package="1612",
-        note="Load capacitors are inside the chip")
+    add(XTAL4, "32MHz 8pF", "mcu_rf", {"1": "XC1", "2": "XC2", "3": "GND", "4": "GND"}, mpn="CX1612DB32000D0WZRC3", mfr="Kyocera", package="1612",
+        note="Load capacitors are inside the chip; lid pads grounded per Kyocera/Nordic guidance")
     add(XTAL, "32.768kHz 9pF", "mcu_rf", ("XL1", "XL2"), mpn="9HT11-32.768KDZC-T", mfr="TXC", package="2012",
         dnp=True, note="Optional: start on the internal RC oscillator")
     add(L, "4.7nH", "mcu_rf", ("ANT", "RF_A"), mpn="LQP03HQ4N7H02", mfr="Murata", package="0201")
@@ -259,14 +259,14 @@ def build() -> list[Component]:
 
     # ---- flash ---------------------------------------------------------------------
     add(FLASH, "W25Q128JW", "storage", by_name(FLASH, {
-        "VCC": "VFLASH", "GND": "GND", "/CS": "FLASH_CS", "CLK": "SPI_SCK", "DI(IO0)": "SPI_SDO",
+        "VCC": "VFLASH", "GND": "GND", "EP": "GND", "/CS": "FLASH_CS", "CLK": "SPI_SCK", "DI(IO0)": "SPI_SDO",
         "DO(IO1)": "SPI_SDI", "/WP(IO2)": "FLASH_IO2", "/HOLD(IO3)": "FLASH_IO3"}),
-        mpn="W25Q128JWYIQ (or thin W25Q128JWKIQ)", mfr="Winbond", package="WLCSP-21, 0.5 mm pitch",
-        note="Special-order package; body size not published, ask Winbond")
+        mpn="W25Q128JWUUIQ", mfr="Winbond", package="USON-8 4x3mm, 0.8 mm pitch",
+        note="Winbond UU package (4x3x0.6 mm); drop-in second source W25Q64JWUUIM/W25Q64PWUUIM if 128Mbit is allocated")
     cap("100nF", "VFLASH", "storage")
     res("100k", "FLASH_CS", "VFLASH", "storage", note="Keeps the chip deselected while the rail rises")
-    res("100k", "FLASH_IO2", "VFLASH", "storage", note="Termination in single-bit SPI not stated in the datasheet")
-    res("100k", "FLASH_IO3", "VFLASH", "storage", note="Termination in single-bit SPI not stated in the datasheet")
+    res("100k", "FLASH_IO2", "VFLASH", "storage", note="Standard SPI pull-up on /WP (QE=0)")
+    res("100k", "FLASH_IO3", "VFLASH", "storage", note="Standard SPI pull-up on /HOLD (QE=0)")
 
     # ---- button, light, pads -----------------------------------------------------------
     add(SW, "tactile", "ui", ("BTN_N", "GND"), mpn="EVPBB2A9B000", mfr="Panasonic", package="2.6x1.6x0.53",

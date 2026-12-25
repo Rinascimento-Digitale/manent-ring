@@ -14,18 +14,10 @@
 
 | Item | Where to look |
 | --- | --- |
-| W25Q128JW WLCSP body size; availability of the special-order package | Winbond |
-| Flash /WP and /HOLD termination in single-bit SPI | Winbond |
-| nRF54L15 land pad diameter; nPM1304 ball pitch direction; S-82A1A pin order; 32 MHz crystal land pattern | manufacturers' package drawings |
 | Cell: height of the tab joint, which the steel keeper overhangs by 1.0 mm | supplier's drawing |
 | Cell: exact part codes, curvature per ring size, built-in protection, minimum order | quote from Grepow and one other supplier |
-| N-MOSFETs for the light and the protection; 2.2 uH inductor under 0.8 mm tall | distributor search |
-| nRF54L15 errata 100, 103 and 114 against the pins and clocks used here | Nordic errata, revision in stock |
-| 1.8 V rail tolerance: the buck is +/-5 %, the microphone's absolute maximum is 1.98 V, the microcontroller resets below about 1.75 V, the flash needs 1.70 V | datasheets; choose the set point, and check the drop along 0.075 mm tracks |
+| nRF54L15 errata 100, 103 and 114 (GPIO POR/wake-on-pin): verify firmware wake-on-pin current budget | Nordic errata, revision in stock |
 | Protector variant against the cell's charge voltage (4.20 or 4.35 V) and the charger's setting | ABLIC selection table, cell datasheet |
-| PDM clock: the microphone wants 768 kHz, the microcontroller's dividers may not give it exactly | Nordic PDM documentation |
-| 5.5 V one-way protection diode in 0201 for the charging input. Candidate: Nexperia PESD5V5C1UBSF (0201, one-way); its working voltage and leakage were not read | Nexperia datasheet |
-| nPM1304: that VBUS is never driven from the cell; charge-end current at an 8 mA setting | Nordic product specification |
 | Cell: allowed charge rate (0.5 C assumed) and temperature window | supplier's datasheet |
 | Cell: is the catalogue length measured along the arc or as a chord; inner radius as supplied | supplier's drawing |
 

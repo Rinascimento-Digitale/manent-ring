@@ -11,18 +11,18 @@ us what you would change.
 
 | Item | Value |
 | --- | --- |
-| Outline | strip 39.9 x 5.6 mm, plus a rigid test tail 3.4 x 9.6 mm that is cut off after test |
-| Type | rigid-flex, flat, bent once into a ring of about 9 mm inner radius at installation |
+| Outline | strip 40.2 x 5.6 mm, plus a rigid test tail 3.4 x 9.6 mm that is cut off after test |
+| Type | rigid-flex, flat, bent once into a ring of about 9–10 mm inner radius at installation |
 | Rigid areas | eight along the strip (seven islands with parts and the area of the cell tabs), plus the tail; see the lines on the Dwgs.User layer |
 | Copper layers | 6 on the rigid islands |
-| Flex | layers 3 and 4 continue through the seven bends (1.0 to 1.4 mm long) as a two-layer flex; layer 3 is a ground plane |
-| Island thickness | as thin as your six-layer stackup allows; our model assumes 0.45 mm |
-| Track and gap | 0.075 mm on all layers |
-| Vias | laser, 0.10 mm hole, 0.20 mm pad; 228 in all |
-| Via structure | 112 between adjacent layers, 114 stacked across three to five layers, 2 through all six (any-layer) |
-| Via in pad | yes, on three WLCSP parts and on 0201 pads: copper filled and capped |
+| Flex | layers 3 and 4 continue through the seven bends (1.0 to 1.4 mm long) as a two-layer flex; layer 3 is a ground plane ending before the antenna keepout zone |
+| Island thickness | as thin as your six-layer stackup allows; our model assumes 0.45 mm (fits up to 0.60 mm) |
+| Track and gap | 0.075 mm minimum (0.09 mm on battery/buck power nets, 0.10 mm on 50-ohm RF feed `RF_50`/`ANT_FEED` over L3 GND) |
+| Vias | laser, 0.10 mm hole, 0.20 mm pad; 241 in all |
+| Via structure | 130 between adjacent layers, 109 stacked across three to five layers, 2 through all six (any-layer) |
+| Via in pad | yes, on two WLCSP parts (`nRF54L15`, `nPM1304`) and on 0201 pads: copper filled and capped |
 | Vias in the flex | none, and none within 0.3 mm of a rigid-to-flex line |
-| Smallest pitch | 0.30 mm (nRF54L15, WLCSP-47); also 0.42 x 0.44 mm (WLCSP-35) and 0.50 mm (WLCSP-21) |
+| Smallest pitch | 0.30 mm (nRF54L15, WLCSP-47); 0.419 x 0.440 mm (nPM1304, WLCSP-35); 0.80 mm (W25Q128JW, USON-8 4x3) |
 | Hole to hole | 0.20 mm |
 | Copper to edge | 0.15 mm |
 | One non-plated hole | 0.60 mm, the sound port of a microphone |
@@ -46,7 +46,7 @@ Please quote 20, 100 and 500 pieces, for:
 3. Do you offer copper-filled, capped via in pad on WLCSP and 0201 pads?
 4. What six-layer rigid-flex stackup do you propose with layers 3 and 4 as the flex, and what
    is the finished thickness of the rigid areas?
-5. Is 0.075 mm track and gap acceptable on every layer, including the flex? If not, your minimum.
+5. Is 0.075 mm track and gap acceptable on every layer, including the flex? If not, your minimum. What trace width on layer 4 over layer 3 GND gives 50 ohm single-ended impedance in your stackup?
 6. Do you prefer a hatched ground plane on the flex layer, and with what pattern?
 7. Lead time for 20 pieces, bare and assembled.
 8. Tooling and other one-time charges, listed separately.

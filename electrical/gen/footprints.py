@@ -38,10 +38,7 @@ CUSTOM = {
                "array assumed centred on the body"),
     "nPM1304_CSP35": dict(
         body=(3.08, 2.38), pads=_balls(_grid("ABCDE", 7, 0.419, 0.44), 0.22), mask=0.025,
-        status="ball map verified; which pitch runs along which side is not confirmed"),
-    "W25Q128JW_WLCSP21": dict(
-        body=(3.4, 3.0), pads=_balls(_grid("ABCDEF", 6, 0.5, 0.5, only=W25Q_BALLS), 0.25), mask=0.025,
-        status="ball positions verified (6 x 6 grid, 0.5 mm); body size not published, estimated"),
+        status="ball map and asymmetric pitch (0.419 mm X, 0.440 mm Y) verified against Nordic nPM1304 datasheet"),
     # TDK DS-000383 figure 36, moved so that the origin is the body centre (port at +0.71).
     "T5838": dict(
         body=(3.5, 2.65),
@@ -56,21 +53,23 @@ CUSTOM = {
         pads=[("1", "rect", -1.325, -0.375, 0.55, 0.55), ("1", "rect", -1.325, 0.375, 0.55, 0.55),
               ("2", "rect", 1.325, -0.375, 0.55, 0.55), ("2", "rect", 1.325, 0.375, 0.55, 0.55)],
         status="land sizes read from the drawing; keep the area under the body free of copper and vias"),
-    # ABLIC PV006-A-L-SD-1.0.
+    # ABLIC PV006-A-L-SD-1.0. Counter-clockwise from bottom-left (Pin 1=VM..6=VINI); centre pad floating.
     "DFN-6_1414": dict(
         body=(1.4, 1.4),
         pads=[("1", "rect", -0.5, 0.625, 0.2, 0.55), ("2", "rect", 0.0, 0.625, 0.2, 0.55), ("3", "rect", 0.5, 0.625, 0.2, 0.55),
               ("4", "rect", 0.5, -0.625, 0.2, 0.55), ("5", "rect", 0.0, -0.625, 0.2, 0.55), ("6", "rect", -0.5, -0.625, 0.2, 0.55),
               ("", "rect", 0.0, 0.0, 0.8, 0.15)],
-        status="land sizes verified; pin order around the package assumed"),
+        status="land sizes and counter-clockwise pin order verified against ABLIC S-82A1A DFN-6(1414)A datasheet"),
+    # Kyocera CX1612DB recommended land pattern: 0.65 x 0.55 mm pads at 1.15 x 0.85 mm pitch.
+    # Pads 1 & 2 are the diagonal crystal terminals; pads 3 & 4 are the metal lid grounded to GND.
     "Crystal_1612_4Pad": dict(
         body=(1.6, 1.2),
-        pads=[("1", "rect", -0.55, 0.4, 0.5, 0.4), ("", "rect", 0.55, 0.4, 0.5, 0.4),
-              ("2", "rect", 0.55, -0.4, 0.5, 0.4), ("", "rect", -0.55, -0.4, 0.5, 0.4)],
-        status="generic pattern, not from the Kyocera drawing; the two lid pads are left unconnected"),
+        pads=[("1", "rect", -0.575, 0.425, 0.65, 0.55), ("3", "rect", 0.575, 0.425, 0.65, 0.55),
+              ("2", "rect", 0.575, -0.425, 0.65, 0.55), ("4", "rect", -0.575, -0.425, 0.65, 0.55)],
+        status="verified against Kyocera CX1612DB datasheet; lid pads 3 & 4 connected to GND"),
     "Antenna_1608": dict(
         body=(1.6, 0.8), pads=[("1", "rect", -0.6, 0.0, 0.4, 0.8), ("", "rect", 0.6, 0.0, 0.4, 0.8)],
-        status="placeholder until the antenna is chosen"),
+        status="Yageo ANT1608LL14R2400A: pin 1 feed, opposite pad isolated soldering anchor; keep ground clear underneath"),
     "Pad_Charge_D1.5": dict(body=(1.5, 1.5), pads=[("1", "circle", 0, 0, 1.5, 1.5)], paste=False, status="design choice"),
     "Pad_Service_D0.8": dict(body=(0.8, 0.8), pads=[("1", "circle", 0, 0, 0.8, 0.8)], paste=False, status="design choice"),
     "Pad_Test_D1.0": dict(body=(1.0, 1.0), pads=[("1", "circle", 0, 0, 1.0, 1.0)], paste=False, status="design choice"),
@@ -147,7 +146,8 @@ def footprint_of(c) -> str | None:
     """Footprint name for a circuit component."""
     if c.sym.virtual:
         return None
-    by_value = {"nRF54L15": "nRF54L15_CSP47", "nPM1304": "nPM1304_CSP35", "W25Q128JW": "W25Q128JW_WLCSP21",
+    by_value = {"nRF54L15": "nRF54L15_CSP47", "nPM1304": "nPM1304_CSP35",
+                "W25Q128JW": "Winbond_USON-8-2EP_3x4mm_P0.8mm_EP0.2x0.8mm",
                 "T5838": "T5838", "S-82A1A": "DFN-6_1414"}
     if c.value in by_value:
         return by_value[c.value]
@@ -156,7 +156,7 @@ def footprint_of(c) -> str | None:
         if c.value.startswith("charge"):
             return "Pad_Charge_D1.5"
         return "Pad_Service_D0.8" if c.value in ("SWDIO", "SWDCLK") else "Pad_Test_D1.0"
-    if sym == "XTAL":
+    if sym in ("XTAL", "XTAL_4"):
         return "Crystal_1612_4Pad" if "MHz" in c.value else "Crystal_SMD_2012-2Pin_2.0x1.2mm"
     simple = {"SW": "EVPBB", "LED": "LED_0402_1005Metric", "ANTENNA": "Antenna_1608", "NMOS": "SOT-883",
               "CELL": "Cell_Tabs", "TVS": "D_0201_0603Metric", "D": "D_0201_0603Metric", "FB": "L_0201_0603Metric"}

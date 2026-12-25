@@ -36,19 +36,19 @@
         },
         {
           "island": "power",
-          "length": 5.12,
-          "stack_height": 1.65,
-          "clearance": 0.17,
-          "plane_radius": 10.828,
+          "length": 5.22,
+          "stack_height": 1.5,
+          "clearance": 0.277,
+          "plane_radius": 10.723,
           "ok": true,
           "problems": []
         },
         {
           "island": "soc",
-          "length": 4.3,
+          "length": 4.5,
           "stack_height": 1.67,
-          "clearance": 0.148,
-          "plane_radius": 10.663,
+          "clearance": 0.143,
+          "plane_radius": 10.668,
           "ok": true,
           "problems": []
         },
@@ -63,19 +63,19 @@
         },
         {
           "island": "storage",
-          "length": 4.75,
-          "stack_height": 0.96,
-          "clearance": 0.675,
-          "plane_radius": 10.71,
+          "length": 5.2,
+          "stack_height": 1.1,
+          "clearance": 0.518,
+          "plane_radius": 10.758,
           "ok": true,
           "problems": []
         },
         {
           "island": "antenna",
-          "length": 5.0,
+          "length": 4.6,
           "stack_height": 0.9,
-          "clearance": 0.729,
-          "plane_radius": 10.672,
+          "clearance": 0.795,
+          "plane_radius": 10.638,
           "ok": true,
           "problems": []
         }
@@ -96,10 +96,10 @@
         "ok": false
       },
       "arc": {
-        "electronics_mm": 38.75,
+        "electronics_mm": 39.19,
         "cell_arc_deg": 140.5,
         "cell_centre_deg": -98.3,
-        "slack_mm": 0.86,
+        "slack_mm": 0.42,
         "placed": [
           {
             "island": "contacts",
@@ -111,23 +111,23 @@
           },
           {
             "island": "power",
-            "centre_deg": 48.7
+            "centre_deg": 49.3
           },
           {
             "island": "soc",
-            "centre_deg": 77.7
+            "centre_deg": 79.3
           },
           {
             "island": "audio",
-            "centre_deg": 104.5
+            "centre_deg": 106.7
           },
           {
             "island": "storage",
-            "centre_deg": 132.6
+            "centre_deg": 136.0
           },
           {
             "island": "antenna",
-            "centre_deg": 162.8
+            "centre_deg": 166.2
           }
         ],
         "ok": true,
@@ -145,39 +145,39 @@
         {
           "between": "button - power",
           "flex": 1.0,
-          "depth_step": 0.12,
-          "fold_radius": 2.41,
-          "radius_over_thickness": 22,
+          "depth_step": 0.01,
+          "fold_radius": 2.36,
+          "radius_over_thickness": 21,
           "ok": true
         },
         {
           "between": "power - soc",
           "flex": 1.0,
-          "depth_step": 0.16,
-          "fold_radius": 1.98,
-          "radius_over_thickness": 18,
+          "depth_step": 0.06,
+          "fold_radius": 1.91,
+          "radius_over_thickness": 17,
           "ok": true
         },
         {
           "between": "soc - audio",
           "flex": 1.0,
-          "depth_step": 0.38,
-          "fold_radius": 2.14,
+          "depth_step": 0.37,
+          "fold_radius": 2.09,
           "radius_over_thickness": 19,
           "ok": true
         },
         {
           "between": "audio - storage",
           "flex": 1.0,
-          "depth_step": 0.33,
-          "fold_radius": 2.04,
-          "radius_over_thickness": 19,
+          "depth_step": 0.28,
+          "fold_radius": 1.95,
+          "radius_over_thickness": 18,
           "ok": true
         },
         {
           "between": "storage - antenna",
           "flex": 1.0,
-          "depth_step": 0.04,
+          "depth_step": 0.12,
           "fold_radius": 1.9,
           "radius_over_thickness": 17,
           "ok": true
@@ -301,19 +301,19 @@
         },
         {
           "island": "power",
-          "length": 5.12,
-          "stack_height": 1.65,
-          "clearance": 0.233,
-          "plane_radius": 10.845,
+          "length": 5.22,
+          "stack_height": 1.5,
+          "clearance": 0.335,
+          "plane_radius": 10.74,
           "ok": true,
           "problems": []
         },
         {
           "island": "soc",
-          "length": 4.3,
+          "length": 4.5,
           "stack_height": 1.67,
-          "clearance": 0.201,
-          "plane_radius": 10.685,
+          "clearance": 0.196,
+          "plane_radius": 10.688,
           "ok": true,
           "problems": []
         },
@@ -328,19 +328,19 @@
         },
         {
           "island": "storage",
-          "length": 4.75,
-          "stack_height": 0.96,
-          "clearance": 0.735,
-          "plane_radius": 10.742,
+          "length": 5.2,
+          "stack_height": 1.1,
+          "clearance": 0.638,
+          "plane_radius": 10.79,
           "ok": true,
           "problems": []
         },
         {
           "island": "antenna",
-          "length": 5.0,
+          "length": 4.6,
           "stack_height": 0.9,
-          "clearance": 0.827,
-          "plane_radius": 10.703,
+          "clearance": 0.816,
+          "plane_radius": 10.69,
           "ok": true,
           "problems": []
         }
@@ -361,10 +361,10 @@
         "ok": true
       },
       "arc": {
-        "electronics_mm": 38.59,
+        "electronics_mm": 39.03,
         "cell_arc_deg": 140.6,
         "cell_centre_deg": -97.9,
-        "slack_mm": 1.08,
+        "slack_mm": 0.63,
         "placed": [
           {
             "island": "contacts",
@@ -376,23 +376,23 @@
           },
           {
             "island": "power",
-            "centre_deg": 48.8
+            "centre_deg": 49.3
           },
           {
             "island": "soc",
-            "centre_deg": 77.7
+            "centre_deg": 79.2
           },
           {
             "island": "audio",
-            "centre_deg": 104.2
+            "centre_deg": 106.3
           },
           {
             "island": "storage",
-            "centre_deg": 132.0
+            "centre_deg": 135.4
           },
           {
             "island": "antenna",
-            "centre_deg": 162.1
+            "centre_deg": 165.5
           }
         ],
         "ok": true,
@@ -410,39 +410,39 @@
         {
           "between": "button - power",
           "flex": 1.0,
-          "depth_step": 0.08,
-          "fold_radius": 2.41,
-          "radius_over_thickness": 22,
+          "depth_step": 0.03,
+          "fold_radius": 2.36,
+          "radius_over_thickness": 21,
           "ok": true
         },
         {
           "between": "power - soc",
           "flex": 1.0,
-          "depth_step": 0.16,
-          "fold_radius": 1.98,
-          "radius_over_thickness": 18,
+          "depth_step": 0.05,
+          "fold_radius": 1.91,
+          "radius_over_thickness": 17,
           "ok": true
         },
         {
           "between": "soc - audio",
           "flex": 1.0,
-          "depth_step": 0.45,
-          "fold_radius": 2.16,
-          "radius_over_thickness": 20,
+          "depth_step": 0.44,
+          "fold_radius": 2.12,
+          "radius_over_thickness": 19,
           "ok": true
         },
         {
           "between": "audio - storage",
           "flex": 1.0,
-          "depth_step": 0.39,
-          "fold_radius": 2.06,
-          "radius_over_thickness": 19,
+          "depth_step": 0.34,
+          "fold_radius": 1.97,
+          "radius_over_thickness": 18,
           "ok": true
         },
         {
           "between": "storage - antenna",
           "flex": 1.0,
-          "depth_step": 0.04,
+          "depth_step": 0.1,
           "fold_radius": 1.91,
           "radius_over_thickness": 17,
           "ok": true
@@ -537,8 +537,8 @@
         "us_size": 8,
         "inner_diameter": 18.13,
         "islands_fit": true,
-        "tightest_island": 0.148,
-        "max_cell_length": 26.5,
+        "tightest_island": 0.143,
+        "max_cell_length": 26.1,
         "best_cell": null,
         "capacity_mah": null
       },
@@ -546,8 +546,8 @@
         "us_size": 9,
         "inner_diameter": 18.95,
         "islands_fit": true,
-        "tightest_island": 0.15,
-        "max_cell_length": 29.0,
+        "tightest_island": 0.146,
+        "max_cell_length": 28.6,
         "best_cell": null,
         "capacity_mah": null
       },
@@ -555,8 +555,8 @@
         "us_size": 10,
         "inner_diameter": 19.76,
         "islands_fit": true,
-        "tightest_island": 0.149,
-        "max_cell_length": 31.6,
+        "tightest_island": 0.146,
+        "max_cell_length": 31.1,
         "best_cell": null,
         "capacity_mah": null
       },
@@ -564,8 +564,8 @@
         "us_size": 11,
         "inner_diameter": 20.57,
         "islands_fit": true,
-        "tightest_island": 0.151,
-        "max_cell_length": 34.1,
+        "tightest_island": 0.146,
+        "max_cell_length": 33.7,
         "best_cell": null,
         "capacity_mah": null
       },
@@ -573,8 +573,8 @@
         "us_size": 12,
         "inner_diameter": 21.38,
         "islands_fit": true,
-        "tightest_island": 0.153,
-        "max_cell_length": 36.6,
+        "tightest_island": 0.148,
+        "max_cell_length": 36.2,
         "best_cell": null,
         "capacity_mah": null
       },
@@ -582,8 +582,8 @@
         "us_size": 13,
         "inner_diameter": 22.2,
         "islands_fit": true,
-        "tightest_island": 0.153,
-        "max_cell_length": 39.2,
+        "tightest_island": 0.15,
+        "max_cell_length": 38.7,
         "best_cell": null,
         "capacity_mah": null
       }
@@ -593,8 +593,8 @@
         "us_size": 8,
         "inner_diameter": 18.13,
         "islands_fit": true,
-        "tightest_island": 0.201,
-        "max_cell_length": 26.8,
+        "tightest_island": 0.196,
+        "max_cell_length": 26.4,
         "best_cell": "grp160626",
         "capacity_mah": 15.5
       },
@@ -602,8 +602,8 @@
         "us_size": 9,
         "inner_diameter": 18.95,
         "islands_fit": true,
-        "tightest_island": 0.2,
-        "max_cell_length": 29.3,
+        "tightest_island": 0.199,
+        "max_cell_length": 28.9,
         "best_cell": "grp160626",
         "capacity_mah": 15.5
       },
@@ -611,8 +611,8 @@
         "us_size": 10,
         "inner_diameter": 19.76,
         "islands_fit": true,
-        "tightest_island": 0.202,
-        "max_cell_length": 31.8,
+        "tightest_island": 0.2,
+        "max_cell_length": 31.4,
         "best_cell": "grp160626",
         "capacity_mah": 15.5
       },
@@ -620,8 +620,8 @@
         "us_size": 11,
         "inner_diameter": 20.57,
         "islands_fit": true,
-        "tightest_island": 0.204,
-        "max_cell_length": 34.4,
+        "tightest_island": 0.2,
+        "max_cell_length": 33.9,
         "best_cell": "grp160626",
         "capacity_mah": 15.5
       },
@@ -629,8 +629,8 @@
         "us_size": 12,
         "inner_diameter": 21.38,
         "islands_fit": true,
-        "tightest_island": 0.204,
-        "max_cell_length": 36.9,
+        "tightest_island": 0.202,
+        "max_cell_length": 36.4,
         "best_cell": "grp160626",
         "capacity_mah": 15.5
       },
@@ -639,7 +639,7 @@
         "inner_diameter": 22.2,
         "islands_fit": true,
         "tightest_island": 0.204,
-        "max_cell_length": 39.4,
+        "max_cell_length": 39.0,
         "best_cell": "grp160626",
         "capacity_mah": 15.5
       }
@@ -648,27 +648,27 @@
   "sensitivity": [
     {
       "what": "island thickness 0.40",
-      "margin": 0.126,
+      "margin": 0.121,
       "ok": true
     },
     {
       "what": "island thickness 0.45",
-      "margin": 0.101,
+      "margin": 0.096,
       "ok": true
     },
     {
       "what": "island thickness 0.50",
-      "margin": 0.076,
+      "margin": 0.072,
       "ok": true
     },
     {
       "what": "island thickness 0.55",
-      "margin": 0.051,
+      "margin": 0.047,
       "ok": true
     },
     {
       "what": "island thickness 0.60",
-      "margin": 0.026,
+      "margin": 0.022,
       "ok": true
     },
     {

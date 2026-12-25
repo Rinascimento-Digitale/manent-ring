@@ -17,10 +17,11 @@ LAYER = [pcbnew.F_Cu] + [getattr(pcbnew, f"In{i}_Cu") for i in range(1, n - 1)] 
 
 for t in routes["tracks"]:
     net = board.FindNet(t["net"])
+    width = t.get("width", routes["track"])
     for a, b in zip(t["pts"], t["pts"][1:]):
         seg = pcbnew.PCB_TRACK(board)
         seg.SetStart(pt(*a)), seg.SetEnd(pt(*b))
-        seg.SetWidth(mm(routes["track"])), seg.SetLayer(LAYER[t["layer"]]), seg.SetNet(net)
+        seg.SetWidth(mm(width)), seg.SetLayer(LAYER[t["layer"]]), seg.SetNet(net)
         board.Add(seg)
 
 for v in routes["vias"]:
@@ -50,10 +51,11 @@ zone.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
 zone.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
 outline = zone.Outline()
 outline.NewOutline()
-# The strip only: the test tail is cut off, so the plane stays out of it.
+# The strip only, ending before the antenna keepout zone (and staying out of the cut-off test tail).
 board_json = json.loads((HERE / "out" / "board.json").read_text())
 half = board_json["width"] / 2
-for x, y in ((0, -half), (board_json["length"], -half), (board_json["length"], half), (0, half)):
+gnd_end = board_json.get("gnd_cut_x", board_json["length"])
+for x, y in ((0, -half), (gnd_end, -half), (gnd_end, half), (0, half)):
     outline.Append(mm(x), mm(y))
 board.Add(zone)
 pcbnew.ZONE_FILLER(board).Fill(board.Zones())
